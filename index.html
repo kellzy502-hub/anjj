@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMIN PANEL - RANSOMWARE GENERATOR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+            font-family: 'Courier New', monospace;
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #ff4444;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 42px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #ff8888;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #ff4444;
+            padding-bottom: 20px;
+        }
+
+        .panel {
+            background: #111;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid #ff4444;
+            box-shadow: 0 0 20px rgba(255,0,0,0.2);
+        }
+
+        .panel h2 {
+            color: #ffcc44;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff4444;
+            padding-left: 15px;
+        }
+
+        .generate-area {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .input-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #aaa;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a1a;
+            border: 1px solid #ff4444;
+            color: #ffcc44;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 16px;
+        }
+
+        button {
+            background: #ff4444;
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #cc0000;
+            transform: scale(1.02);
+        }
+
+        .code-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px solid #ffcc44;
+        }
+
+        .generated-code {
+            font-size: 56px;
+            font-weight: bold;
+            color: #00ff00;
+            text-align: center;
+            letter-spacing: 10px;
+            font-family: monospace;
+            background: #000;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .victim-link {
+            background: #0a0a0a;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 12px;
+            border: 1px solid #333;
+        }
+
+        .copy-btn {
+            background: #333;
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        .copy-btn:hover {
+            background: #555;
+        }
+
+        .victim-list {
+            margin-top: 20px;
+        }
+
+        .victim-item {
+            background: #1a1a1a;
+            border-left: 4px solid #ff4444;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .victim-code {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffcc44;
+            font-family: monospace;
+        }
+
+        .victim-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .status-active {
+            background: #ff4444;
+            color: #000;
+        }
+
+        .status-unlocked {
+            background: #00aa44;
+            color: #fff;
+        }
+
+        .delete-btn {
+            background: #660000;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .warning {
+            background: rgba(255,0,0,0.2);
+            border: 1px solid #ff0000;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💀 CONQUEROR RANSOMWARE PANEL 💀</h1>
+    <div class="subtitle">Generate & Manage Unlock Codes | For Ramziee Only</div>
+
+    <div class="panel">
+        <h2>🔑 GENERATE NEW UNLOCK CODE</h2>
+        <div class="generate-area">
+            <div class="input-group">
+                <label>VICTIM NAME / ID</label>
+                <input type="text" id="victimName" placeholder="contoh: Budi_Jakarta">
+            </div>
+            <div class="input-group">
+                <label>TEBUSAN (USD)</label>
+                <input type="number" id="ransomAmount" value="100">
+            </div>
+            <button id="generateBtn">⚡ GENERATE CODE ⚡</button>
+        </div>
+
+        <div id="generatedResult" style="display: none;">
+            <div class="code-card">
+                <h3>✨ KODE UNLOCK BERHASIL DIGENERATE ✨</h3>
+                <div class="generated-code" id="generatedCode">00000000</div>
+                
+                <h3>🔗 LINK UNTUK KORBAN:</h3>
+                <div class="victim-link" id="victimLink"></div>
+                <button class="copy-btn" id="copyLinkBtn">📋 COPY LINK</button>
+                
+                <h3>📝 INSTRUKSI:</h3>
+                <div class="warning">
+                    ⚠️ Kirim link di atas ke korban.<br>
+                    ⚠️ Setelah korban transfer, kasih kode <strong id="codeDisplay">XXXX</strong> ke korban.<br>
+                    ⚠️ Korban masukin kode di web lock, maka sistem akan terbuka.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>📋 DAFTAR VICTIM</h2>
+        <div id="victimList" class="victim-list">
+            <p style="color: #666;">Belum ada victim. Generate dulu!</p>
+        </div>
+    </div>
+
+    <div class="warning">
+        <strong>⚠️ CONQUEROR NOTE:</strong> Semua kode disimpan di localStorage browser ini.<br>
+        Jangan hapus history/cache kalau masih ada victim aktif!<br>
+        Kode bersifat 8 digit angka acak.
+    </div>
+</div>
+
+<script>
+    // Load victim dari localStorage
+    let victims = JSON.parse(localStorage.getItem('ransom_victims')) || [];
+
+    function saveVictims() {
+        localStorage.setItem('ransom_victims', JSON.stringify(victims));
+    }
+
+    function generateRandomCode() {
+        return Math.floor(10000000 + Math.random() * 90000000).toString();
+    }
+
+    function renderVictimList() {
+        const container = document.getElementById('victimList');
+        if (victims.length === 0) {
+            container.innerHTML = '<p style="color: #666;">Belum ada victim. Generate dulu!</p>';
+            return;
+        }
+
+        container.innerHTML = victims.map((v, index) => `
+            <div class="victim-item">
+                <div>
+                    <strong>${v.name || 'Anonymous'}</strong><br>
+                    <span class="victim-code">${v.code}</span>
+                </div>
+                <div>
+                    <span class="victim-status ${v.status === 'active' ? 'status-active' : 'status-unlocked'}">
+                        ${v.status === 'active' ? '🔒 TERKUNCI' : '🔓 TERBUKA'}
+                    </span>
+                    <div style="font-size: 11px; margin-top: 5px;">💰 $${v.amount}</div>
+                </div>
+                <div>
+                    <button class="delete-btn" onclick="deleteVictim(${index})">🗑 HAPUS</button>
+                    ${v.status === 'active' ? `<button onclick="copyCode('${v.code}')" style="background:#333;">📋 COPY KODE</button>` : ''}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function deleteVictim(index) {
+        if (confirm('Hapus victim ini?')) {
+            victims.splice(index, 1);
+            saveVictims();
+            renderVictimList();
+        }
+    }
+
+    function copyCode(code) {
+        navigator.clipboard.writeText(code);
+        alert(`Kode ${code} telah disalin!`);
+    }
+
+    document.getElementById('generateBtn').addEventListener('click', function() {
+        const victimName = document.getElementById('victimName').value || 'Anonymous';
+        const amount = document.getElementById('ransomAmount').value;
+        const newCode = generateRandomCode();
+        
+        // Simpan victim
+        victims.push({
+            name: victimName,
+            code: newCode,
+            amount: amount,
+            status: 'active',
+            createdAt: new Date().toISOString()
+        });
+        saveVictims();
+        renderVictimList();
+        
+        // Tampilkan hasil generate
+        document.getElementById('generatedCode').innerText = newCode;
+        document.getElementById('codeDisplay').innerText = newCode;
+        
+        // Buat link untuk korban (dengan kode embedded)
+        const victimLink = `${window.location.origin}${window.location.pathname.replace('admin.html', 'korban.html')}?code=${newCode}`;
+        document.getElementById('victimLink').innerHTML = victimLink;
+        document.getElementById('generatedResult').style.display = 'block';
+        
+        // Scroll ke hasil
+        document.getElementById('generatedResult').scrollIntoView({ behavior: 'smooth' });
+    });
+    
+    document.getElementById('copyLinkBtn').addEventListener('click', function() {
+        const linkText = document.getElementById('victimLink').innerText;
+        navigator.clipboard.writeText(linkText);
+        alert('Link untuk korban telah disalin!');
+    });
+    
+    // Render awal
+    renderVictimList();
+    
+    // Auto-refresh setiap 5 detik (biar sync kalo ada perubahan dari tab lain)
+    setInterval(() => {
+        const freshVictims = JSON.parse(localStorage.getItem('ransom_victims')) || [];
+        if (JSON.stringify(freshVictims) !== JSON.stringify(victims)) {
+            victims = freshVictims;
+            renderVictimList();
+        }
+    }, 2000);
+</script>
+
+</body>
+
+</html>
